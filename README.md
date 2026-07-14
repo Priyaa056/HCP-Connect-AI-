@@ -63,6 +63,13 @@ Go to **<http://localhost:8080>** → **Log Interaction**. Try both tabs:
 
 ---
 
+## Deploy (free)
+
+Deploy all three (Postgres + backend + SSR frontend) to **Railway** — the code is
+pre-configured (`Procfile`, `$PORT` binding, `DATABASE_URL` normalisation, auto-seed
+on first boot, `NITRO_PRESET=node-server` frontend build). Step-by-step in
+[RAILWAY_DEPLOY.md](RAILWAY_DEPLOY.md).
+
 ## LangGraph agent & tools
 
 The agent (`back end/app/graph/agent_graph.py`) is a `StateGraph`:
