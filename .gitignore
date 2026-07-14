@@ -1,0 +1,32 @@
+# ---- Secrets & local config (NEVER commit) ----
+.env
+**/.env
+!**/.env.example
+
+# ---- Python (backend) ----
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.db
+back end/hcp_crm.db
+
+# ---- Node (frontend) ----
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.output/
+.nitro/
+.vinxi/
+.tanstack/
+**/.tanstack/
+*.tsbuildinfo
+*.local
+
+# ---- Editor / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

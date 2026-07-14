@@ -1,0 +1,30 @@
+# Optional: spin up PostgreSQL with one command — no manual install, no pgAdmin needed.
+#
+#   docker compose up -d db
+#
+# Then in back end/.env set:
+#   DATABASE_URL=postgresql+psycopg2://postgres:postgres@localhost:5432/hcp_crm
+# and run:  python -m app.seed && python run.py
+#
+# The credentials below match that URL, so anyone who forks gets an identical setup.
+
+services:
+  db:
+    image: postgres:17
+    container_name: hcp_crm_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: hcp_crm
+    ports:
+      - "5432:5432"
+    volumes:
+      - hcp_crm_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d hcp_crm"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  hcp_crm_pgdata:

@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic
+pydantic-settings
+python-dotenv
+langgraph
+langchain-core
+langchain-groq
+groq
+# Database drivers — assignment asks for MySQL/Postgres. SQLite works with zero setup.
+psycopg2-binary
+PyMySQL
+# HTTP client used by the automated end-to-end tests (fastapi TestClient).
+httpx
