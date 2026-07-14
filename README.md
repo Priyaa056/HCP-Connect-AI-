@@ -13,6 +13,44 @@ back end/    Python + FastAPI + LangGraph + Groq          (API + agent, port 800
              SQLAlchemy → SQLite (default) or PostgreSQL/MySQL
 ```
 
+📺 **Video walkthrough:** _<add your 10–15 min demo link here>_
+📖 **Full project guide (deep-dive + demo script):** [PROJECT_GUIDE.md](PROJECT_GUIDE.md)
+
+## Architecture
+
+```mermaid
+flowchart TB
+  subgraph Client["Browser — React 19 + Redux Toolkit (port 8080)"]
+    UI["Log Interaction Screen<br/>Structured Form + AI Chat"]
+    Pages["Dashboard · HCP Directory · History · Follow-ups"]
+    Store[("Redux Store")]
+  end
+
+  subgraph Backend["FastAPI Backend (port 8000)"]
+    REST["REST API<br/>/hcps /interactions /follow-ups"]
+    AGENT["LangGraph Agent<br/>classify → route → execute → respond"]
+    NLU["Deterministic NLU (no-key fallback)"]
+  end
+
+  GROQ[["Groq LLM<br/>llama-3.3-70b-versatile"]]
+  DB[("PostgreSQL / SQLite<br/>hcps · interactions · follow_ups")]
+
+  UI <--> Store
+  UI -->|"axios JSON"| REST
+  UI -->|"POST /agent/chat"| AGENT
+  Pages --> REST
+  AGENT --> NLU
+  AGENT -->|"extract · summarize · converse"| GROQ
+  AGENT --> DB
+  REST --> DB
+```
+
+The AI agent classifies each message, routes it to one of six tools (log, edit,
+search, history, summarize, follow-up) or a free-form LLM reply, and — for logging —
+returns a preview the rep confirms before anything is saved (human-in-the-loop). Full
+explanation, request lifecycle, data model, and a demo script are in
+[PROJECT_GUIDE.md](PROJECT_GUIDE.md).
+
 ---
 
 ## Quick start (≈2 minutes, no database to install)
